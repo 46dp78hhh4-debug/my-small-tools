@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <title>表格补列工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>表格补列</h1>
+        <p class="lead">把对照表里的信息，按同一列补到主表后面。不用写公式，也不用联网。关掉这个页面后，刚才的表格不会留下。</p>
+      </div>
+      <div class="safe-pill">数据只在这台电脑处理</div>
+    </header>
+
+    <div class="steps" id="steps">
+      <div class="step active" data-step="1"><strong>1. 放入主表</strong>行要保留的那张</div>
+      <div class="step" data-step="2"><strong>2. 放入对照表</strong>要从里面取信息</div>
+      <div class="step" data-step="3"><strong>3. 选对齐列</strong>再勾要补的列</div>
+      <div class="step" data-step="4"><strong>4. 导出结果</strong>得到一张新表</div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. 主表</h2>
+        <p class="hint">例如员工名单。补完之后，这张表的每一行都会保留。</p>
+        <div class="drop" id="mainDrop" tabindex="0">
+          <strong>把主表拖到这里，或点击选择</strong>
+          <span>支持 Excel、CSV</span>
+        </div>
+        <input class="hidden" id="mainFile" type="file" accept=".xlsx,.xls,.csv,.xlsm" />
+        <div class="file-meta" id="mainMeta">还没有放入主表</div>
+        <div class="row-controls" id="mainControls"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. 对照表</h2>
+        <p class="hint">例如部门表、岗位表。用同一列和主表对上。</p>
+        <div class="drop" id="lookupDrop" tabindex="0">
+          <strong>把对照表拖到这里，或点击选择</strong>
+          <span>支持 Excel、CSV</span>
+        </div>
+        <input class="hidden" id="lookupFile" type="file" accept=".xlsx,.xls,.csv,.xlsm" />
+        <div class="file-meta" id="lookupMeta">还没有放入对照表</div>
+        <div class="row-controls" id="lookupControls"></div>
+      </section>
+    </div>
+
+    <section class="card section match-box" id="matchBox">
+      <h2>3. 两张表靠哪一列对上？</h2>
+      <p class="hint">通常选工号、员工编号这类不会重复的编号。系统会先帮你猜，不对再改。</p>
+      <div class="pair">
+        <label class="field">主表用这一列
+          <select id="mainKey"></select>
+        </label>
+        <div class="eq">对上</div>
+        <label class="field">对照表用这一列
+          <select id="lookupKey"></select>
+        </label>
+      </div>
+      <div class="notice info" id="guessNotice"></div>
+    </section>
+
+    <section class="card section cols-box" id="colsBox">
+      <h2>4. 要从对照表补哪些列？</h2>
+      <p class="hint">勾上需要的列。对齐用的那一列默认不重复补过来。</p>
+      <div class="checks" id="colChecks"></div>
+      <label class="check" style="margin-top:12px">
+        <input type="checkbox" id="addStatus" checked />
+        在最后加一列「是否补上」，方便筛选没对上的人
+      </label>
+    </section>
+
+    <section class="card section result-box" id="resultBox">
+      <h2>5. 先看一眼，再导出</h2>
+      <p class="hint">这里只预览前 20 行。导出时会带上全部行。原来的 Excel 不会被改掉。</p>
+      <div class="stats" id="stats"></div>
+      <div id="warnBox"></div>
+      <div class="table-wrap">
+        <table id="previewTable"></table>
+      </div>
+      <div class="miss-list" id="missList">
+        <div class="miss-title">没补上的行</div>
+        <div class="table-wrap">
+          <table id="missTable"></table>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="exportBtn" type="button">导出新表格</button>
+        <button class="secondary" id="nextBtn" type="button">导出后，再补另一张表</button>
+        <button class="secondary" id="resetBtn" type="button">全部重来</button>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      使用方法：把整个「表格补列工具」文件夹放在一起，双击「打开工具.html」。<br />
+      如果页面空白，请用 Edge 或 Chrome 打开。本工具不会上传文件，也不会保存历史记录。
+    </p>
+  </div>
+
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="match-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# secrets and local env
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.json
+
+# dependencies and virtualenvs
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# office / business data files (keep tools themselves)
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
